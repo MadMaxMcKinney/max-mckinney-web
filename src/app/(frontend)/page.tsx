@@ -30,10 +30,10 @@ export default async function Home() {
                             </Tooltip>
                         </div>
                         <TextStagger as="h1" className="font-medium text-6xl text-white sm:text-7xl md:text-9xl" stagger={0.03} delay={0.5} duration={0.6} dir="up" distance={30}>
-                            designer.
+                            developer.
                         </TextStagger>
                         <TextStagger as="h1" className="font-medium pt-1 md:pt-2 text-6xl text-white sm:text-7xl md:text-9xl" stagger={0.03} delay={0.8} duration={0.6} dir="up" distance={30}>
-                            builder.
+                            designer.
                         </TextStagger>
                         <TextStagger as="h1" className="font-medium text-6xl text-white sm:text-7xl md:text-9xl" stagger={0.03} delay={1.1} duration={0.6} dir="up" distance={30}>
                             leader.
@@ -44,17 +44,17 @@ export default async function Home() {
                 <FadeIn delay={1.5} duration={1.5} className="contained-content mt-12" id="BioDescription">
                     <div className="text-zinc-400">
                         <MBodyLead className="mb-6">
-                            I'm <span className="text-white">Max McKinney</span>. A designer, engineer, and big 'ol nerd. I love to tinker and build with all things web technology based, extend and
-                            modify software, and build classic cars. I'm currently a{" "}
+                            I'm <span className="text-white">Max McKinney</span>. A design engineer and big 'ol nerd. I love to tinker and build with all things web technology based, extend and modify
+                            software, and build classic cars. I'm currently a{" "}
                             <Tooltip padding={4} edges={8} content={careerHighlightTooltip()} className="text-white underline decoration-dotted font-medium">
-                                principal designer at Figma
+                                software engineer at Figma
                             </Tooltip>
                             .
                         </MBodyLead>
 
                         <MBodyLead className="mb-6">
-                            I specialize in product design architecture and thrive in undefined problem spaces. My personal background is in user experience, product development, design systems, and
-                            design leadership.
+                            I specialize in product design architecture and thrive in undefined problem spaces. My personal background is in user experience design, web and software development,
+                            design systems, and design leadership.
                         </MBodyLead>
                     </div>
                 </FadeIn>
