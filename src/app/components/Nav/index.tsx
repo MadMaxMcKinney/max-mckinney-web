@@ -8,8 +8,22 @@ import PageNavButton from "@components/Buttons/PageNavButton";
 import { usePathname } from "next/navigation";
 import { FadeIn } from "@/app/components/Anim";
 
+// When Vercel regenerates the ISR-cached home page it renders it under the
+// route's on-disk name, so usePathname() reports "/index" instead of "/" and the
+// cached HTML ships with no tab highlighted until the client navigates.
+const normalizePath = (pathname: string) => {
+    const path = pathname.replace(/\/index$/, "").replace(/(.)\/$/, "$1");
+    return path === "" ? "/" : path;
+};
+
+const isActive = (pathname: string, section: string) => {
+    const path = normalizePath(pathname);
+    return path === section || path.startsWith(`${section}/`);
+};
+
 const Header = () => {
     const pathname = usePathname();
+    const path = normalizePath(pathname);
 
     return (
         <FadeIn dir="up" as="header" duration={1} className="h-16 grid place-items-center w-full px-6 z-10 top-0 absolute border-b border-white/10">
@@ -25,17 +39,17 @@ const Header = () => {
                     {/* Page Tabs */}
                     <li id="professionalProjects">
                         <Link href={"/"}>
-                            <PageNavButton isActivePage={pathname === "/" ? true : false}>work</PageNavButton>
+                            <PageNavButton isActivePage={path === "/" || isActive(pathname, "/work")}>work</PageNavButton>
                         </Link>
                     </li>
                     <li id="personalProjects">
                         <Link href="/personal">
-                            <PageNavButton isActivePage={RegExp("/personal.?").test(pathname) ? true : false}>personal</PageNavButton>
+                            <PageNavButton isActivePage={isActive(pathname, "/personal")}>personal</PageNavButton>
                         </Link>
                     </li>
                     <li id="about">
                         <Link href="/about">
-                            <PageNavButton isActivePage={RegExp("/about.?").test(pathname) ? true : false}>about</PageNavButton>
+                            <PageNavButton isActivePage={isActive(pathname, "/about")}>about</PageNavButton>
                         </Link>
                     </li>
                 </ul>
