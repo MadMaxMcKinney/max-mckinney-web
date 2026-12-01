@@ -31,9 +31,6 @@
       "@assets/*": [
         "./src/assets/*"
       ],
-      "@util/*": [
-        "./src/util/*"
-      ],
       "@payload-config": [
         "./src/payload.config.ts"
       ],
