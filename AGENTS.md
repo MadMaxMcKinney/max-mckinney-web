@@ -64,7 +64,7 @@ Copy `.env.example` → `.env`:
 
 - `src/app/(frontend)/` — the public site (its own root layout). Route-group
   parentheses don't affect URLs.
-- `src/app/(payload)/` — the Payload admin (`/admin`) and REST/GraphQL API routes.
+- `src/app/(payload)/` — the Payload admin (`/admin`) and REST API routes.
   These files are largely generated; avoid hand-editing them.
 
 ### Payload config & collections
@@ -72,7 +72,9 @@ Copy `.env.example` → `.env`:
 - **`src/payload.config.ts`** (`@payload-config` alias) wires Mongo + Vercel Blob +
   Lexical and registers collections/globals. Payload 4: storage adapters go under
   the top-level `storage` key (not `plugins`), and the sharp transformer under
-  `upload.transformers`. Generated types live in
+  `upload.transformers`. Blob uses `clientUploads` (browser → Blob directly, avoiding
+  Vercel's 4.5 MB function body limit). GraphQL is disabled (`graphQL.disable`)
+  and its routes removed; the site only uses the Local API. Generated types live in
   `src/payload-types.ts` (`@payload-types`). Run `pnpm generate:types` after any
   schema change.
 - **`src/collections/`** — `WorkProjects`, `PersonalProjects` (both grouped into

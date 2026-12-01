@@ -36,6 +36,11 @@ export default buildConfig({
     collections: [WorkProjects, PersonalProjects, Media, Users],
     globals: [SiteSettings],
     editor: lexicalEditor(),
+    // The site reads content through the Local API only, so the GraphQL API is
+    // off (its /api/graphql routes were removed too).
+    graphQL: {
+        disable: true,
+    },
     secret: process.env.PAYLOAD_SECRET || "",
     typescript: {
         outputFile: path.resolve(dirname, "payload-types.ts"),
@@ -61,6 +66,12 @@ export default buildConfig({
                 // hits deployment-protection auth and the image fails. The direct
                 // Blob URL is public/CDN-served and matches our remotePatterns.
                 [Media.slug]: { disablePayloadAccessControl: true },
+            },
+            // Upload straight from the browser to Blob instead of through a Vercel
+            // function, whose 4.5 MB request-body cap breaks larger uploads
+            // (videos). Payload hands out upload instructions only to logged-in users.
+            clientUploads: {
+                access: ({ req }) => Boolean(req.user),
             },
             token: process.env.BLOB_READ_WRITE_TOKEN || "",
         }),
