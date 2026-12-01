@@ -8,7 +8,6 @@ import { PiArrowRight } from "react-icons/pi";
 import { MaxShape } from "@/app/components/MaxShape";
 
 const ProfessionalProjectCard = ({ info, slug }) => {
-    const meta = [info.projectRole, info.projectClient].filter(Boolean).join(" · ");
     const thumbSrc = typeof info.thumb === "string" ? info.thumb : info.thumb?.url;
 
     return (
@@ -37,7 +36,7 @@ const ProfessionalProjectCard = ({ info, slug }) => {
 
             {/* Content */}
             <div className="mt-6 flex flex-col gap-3 md:mt-8">
-                <Label>{meta}</Label>
+                <Label items={[info.projectRole, info.projectClient]} />
                 <MHeading02 className="text-white transition-colors group-hover:text-(--accent)">{info.title}</MHeading02>
                 <MBody className="max-w-2xl text-zinc-400">{info.projectShortBrief}</MBody>
                 <span className="mt-1 inline-flex items-center gap-1.5 text-base font-medium text-white">

@@ -22,7 +22,7 @@ export default function PersonalProjectView({ initialData, serverURL }: { initia
     return (
         <div className="page-grid">
             <FadeIn dir="up" delay={0.1} duration={1} as="div" className="mt-32 sm:mt-56">
-                <Label className="mb-3">{data.projectTypes.join(" · ")}</Label>
+                <Label className="mb-3" items={data.projectTypes} />
             </FadeIn>
 
             <FadeIn dir="up" delay={0.2} duration={1} as="div">
