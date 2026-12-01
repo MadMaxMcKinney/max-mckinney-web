@@ -69,7 +69,6 @@ function TileMedia({ project, className = "" }: { project: PersonalGridProject; 
 }
 
 function Tile({ project }: { project: PersonalGridProject }) {
-    const meta = project.projectTypes.join(" · ");
     const linkProps = project.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
     return (
         <Link href={project.href} {...linkProps} style={{ "--accent": project.accent } as CSSProperties} className="group block">
@@ -77,7 +76,7 @@ function Tile({ project }: { project: PersonalGridProject }) {
                 <TileMedia project={project} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
             </div>
             <h3 className="mt-3 font-serif text-base font-medium text-white transition-colors group-hover:text-(--accent)">{project.title}</h3>
-            <Label className="mt-1">{meta}</Label>
+            <Label className="mt-1" items={project.projectTypes} />
         </Link>
     );
 }

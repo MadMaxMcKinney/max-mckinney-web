@@ -29,7 +29,7 @@ export default function WorkProjectView({ initialData, serverURL }: { initialDat
     return (
         <div className="page-grid">
             <FadeIn dir="up" delay={0.1} duration={1} as="div" className="mt-32 sm:mt-56">
-                <Label className="mb-3">{fm.categories.join(" · ")}</Label>
+                <Label className="mb-3" items={fm.categories} />
             </FadeIn>
 
             <FadeIn dir="up" delay={0.2} duration={1} as="div">
