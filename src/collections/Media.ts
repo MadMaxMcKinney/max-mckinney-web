@@ -23,4 +23,6 @@ export const Media: CollectionConfig = {
             },
         },
     ],
+    versions: false,
+    authorship: false,
 };

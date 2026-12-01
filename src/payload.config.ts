@@ -1,11 +1,11 @@
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { buildConfig, type SharpDependency } from "payload";
+import { buildConfig } from "payload";
 import { mongooseAdapter } from "@payloadcms/db-mongodb";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
-import sharp from "sharp";
+import { sharpTransformer } from "@payloadcms/transformer-sharp";
 
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
@@ -36,6 +36,11 @@ export default buildConfig({
     collections: [WorkProjects, PersonalProjects, Media, Users],
     globals: [SiteSettings],
     editor: lexicalEditor(),
+    // The site reads content through the Local API only, so the GraphQL API is
+    // off (its /api/graphql routes were removed too).
+    graphQL: {
+        disable: true,
+    },
     secret: process.env.PAYLOAD_SECRET || "",
     typescript: {
         outputFile: path.resolve(dirname, "payload-types.ts"),
@@ -43,10 +48,14 @@ export default buildConfig({
     db: mongooseAdapter({
         url: process.env.DATABASE_URL || "",
     }),
-    // Installed sharp (modern, Node 23-friendly) is newer than Payload's bundled
-    // typings; the cast bridges the harmless type drift. Runtime is unaffected.
-    sharp: sharp as unknown as SharpDependency,
-    plugins: [
+    upload: {
+        // Payload 4 moved image processing out of core into a file transformer.
+        // It powers crop / focal-point editing in the admin; it uses the sharp
+        // build that ships with @payloadcms/transformer-sharp.
+        transformers: [sharpTransformer()],
+    },
+    // Payload 4: storage adapters live under `storage`, not `plugins`.
+    storage: [
         vercelBlobStorage({
             enabled: true,
             collections: {
@@ -57,6 +66,12 @@ export default buildConfig({
                 // hits deployment-protection auth and the image fails. The direct
                 // Blob URL is public/CDN-served and matches our remotePatterns.
                 [Media.slug]: { disablePayloadAccessControl: true },
+            },
+            // Upload straight from the browser to Blob instead of through a Vercel
+            // function, whose 4.5 MB request-body cap breaks larger uploads
+            // (videos). Payload hands out upload instructions only to logged-in users.
+            clientUploads: {
+                access: ({ req }) => Boolean(req.user),
             },
             token: process.env.BLOB_READ_WRITE_TOKEN || "",
         }),

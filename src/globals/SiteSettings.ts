@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { ogImageField } from "../fields/ogImage";
+import { revalidateSiteSettings } from "../hooks/revalidate";
 
 export const SiteSettings: GlobalConfig = {
     slug: "site-settings",
@@ -10,6 +11,9 @@ export const SiteSettings: GlobalConfig = {
     },
     access: {
         read: () => true,
+    },
+    hooks: {
+        afterChange: [revalidateSiteSettings],
     },
     fields: [
         {
@@ -41,4 +45,6 @@ export const SiteSettings: GlobalConfig = {
             ],
         },
     ],
+    versions: false,
+    authorship: false,
 };
