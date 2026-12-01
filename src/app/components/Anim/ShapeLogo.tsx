@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef } from "react";
-import Lottie, { type LottieRefCurrentProps } from "lottie-react";
+import { LottieSvg, type LottieHandle } from "lottie-react";
 import rawAnimationData from "@assets/lottie/max-shape.json";
 
 export default function ShapeLogo() {
-    const lottieRef = useRef<LottieRefCurrentProps>(null);
+    const lottieRef = useRef<LottieHandle>(null);
 
     // lottie-web mutates the animation data, but the JSON import is non-extensible,
     // so hand it a mutable deep clone.
@@ -19,9 +19,10 @@ export default function ShapeLogo() {
     }, []);
 
     return (
-        <Lottie
+        // LottieSvg is lottie-react's smaller SVG-only build (all this logo needs).
+        <LottieSvg
             lottieRef={lottieRef}
-            animationData={animationData}
+            src={animationData}
             loop={false}
             autoplay={false}
             rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}

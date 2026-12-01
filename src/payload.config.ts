@@ -1,11 +1,11 @@
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { buildConfig, type SharpDependency } from "payload";
+import { buildConfig } from "payload";
 import { mongooseAdapter } from "@payloadcms/db-mongodb";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
-import sharp from "sharp";
+import { sharpTransformer } from "@payloadcms/transformer-sharp";
 
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
@@ -43,10 +43,14 @@ export default buildConfig({
     db: mongooseAdapter({
         url: process.env.DATABASE_URL || "",
     }),
-    // Installed sharp (modern, Node 23-friendly) is newer than Payload's bundled
-    // typings; the cast bridges the harmless type drift. Runtime is unaffected.
-    sharp: sharp as unknown as SharpDependency,
-    plugins: [
+    upload: {
+        // Payload 4 moved image processing out of core into a file transformer.
+        // It powers crop / focal-point editing in the admin; it uses the sharp
+        // build that ships with @payloadcms/transformer-sharp.
+        transformers: [sharpTransformer()],
+    },
+    // Payload 4: storage adapters live under `storage`, not `plugins`.
+    storage: [
         vercelBlobStorage({
             enabled: true,
             collections: {

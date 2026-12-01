@@ -6,7 +6,8 @@ import { bodyField } from "../fields/body";
 import { ogImageField } from "../fields/ogImage";
 import { PROJECT_TYPES } from "../lib/projectTypes";
 import { projectPreview } from "../lib/livePreview";
-import { publishedOrAuthenticated } from "../lib/access";
+import { authenticated, publishedOrAuthenticated } from "../lib/access";
+import { revalidateProject } from "../hooks/revalidate";
 
 export const PersonalProjects: CollectionConfig = {
     slug: "personal-projects",
@@ -20,7 +21,11 @@ export const PersonalProjects: CollectionConfig = {
     },
     access: {
         read: publishedOrAuthenticated,
+        // Payload 4 makes version history inherit `read` unless this is set;
+        // keep past versions and drafts admin-only, as in Payload 3.
+        readVersions: authenticated,
     },
+    hooks: revalidateProject("/personal", "/personal"),
     versions: {
         drafts: {
             autosave: { interval: 375 },
@@ -97,4 +102,5 @@ export const PersonalProjects: CollectionConfig = {
             ],
         },
     ],
+    authorship: false,
 };

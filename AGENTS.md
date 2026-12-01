@@ -11,14 +11,13 @@ content over a custom Tailwind design system.
 
 ## Commands
 
-Package manager is **pnpm**. The project is **ESM** (`"type": "module"`) and runs
-on Node 21+ (built/tested on Node 23).
+Package manager is **pnpm**. The project is **ESM** (`"type": "module"`) and needs
+**Node `^24.22.3 || >=26.13.1`** (Payload 4's floor; see `engines` in `package.json`).
 
 ```bash
 pnpm dev                 # Dev server on localhost:3000 (frontend + /admin)
-pnpm build               # Production build (type-checks + prerenders; needs DB access)
+pnpm build               # `payload build`: regenerates types, then `next build` (type-checks + prerenders; needs DB access)
 pnpm start               # Serve the production build
-pnpm lint                # ESLint via next lint
 pnpm payload             # Payload CLI
 pnpm generate:types      # Regenerate src/payload-types.ts from the config
 pnpm generate:importmap  # Regenerate the admin import map (after adding custom components)
@@ -38,19 +37,19 @@ Copy `.env.example` → `.env`:
 
 ## Stack
 
-- **Next.js 16** (App Router) + **React 19**
-- **Payload 3.85** — `@payloadcms/db-mongodb`, `@payloadcms/storage-vercel-blob`,
-  `@payloadcms/richtext-lexical` (Lexical editor)
+- **Next.js 16.4** (App Router) + **React 19.3**, **TypeScript 6**
+- **Payload 4 (beta)** — `@payloadcms/db-mongodb`, `@payloadcms/storage-vercel-blob`,
+  `@payloadcms/richtext-lexical` (Lexical editor), `@payloadcms/transformer-sharp`
 - **Tailwind CSS v4** (with the typography plugin)
-- **GSAP** (`@gsap/react`) for animation; **lottie-react** for the logo
+- **GSAP** (`@gsap/react`) for animation; **lottie-react 3** (`LottieSvg`) for the logo
 - **sharp** for image processing; **Vercel Analytics**
 
 ### ESM / Node notes (easy to get wrong)
 
 - The project is ESM. `postcss.config.mjs` uses `export default`; new config-style
   `.js` files must use ESM, not `module.exports`.
-- Payload's bundled types pin an older `sharp`; `payload.config.ts` casts the
-  installed `sharp` to `SharpDependency` to bridge harmless type drift.
+- Payload 4 moved image processing out of core: `sharp` comes from
+  `@payloadcms/transformer-sharp`, registered under `upload.transformers`.
 
 ### Next 15/16 conventions
 
@@ -70,7 +69,9 @@ Copy `.env.example` → `.env`:
 ### Payload config & collections
 
 - **`src/payload.config.ts`** (`@payload-config` alias) wires Mongo + Vercel Blob +
-  Lexical and registers collections/globals. Generated types live in
+  Lexical and registers collections/globals. Payload 4: storage adapters go under
+  the top-level `storage` key (not `plugins`), and the sharp transformer under
+  `upload.transformers`. Generated types live in
   `src/payload-types.ts` (`@payload-types`). Run `pnpm generate:types` after any
   schema change.
 - **`src/collections/`** — `WorkProjects`, `PersonalProjects` (both grouped into
@@ -83,14 +84,32 @@ Copy `.env.example` → `.env`:
   `ImageBlock`, `GalleryBlock`, `VideoBlock`.
 - **`src/lib/projectTypes.ts`** — the `PROJECT_TYPES` select options for personal
   projects (note `iOS` is intentionally cased).
+- **`src/hooks/revalidate.ts`** — on-demand ISR: project and SiteSettings hooks call
+  `revalidatePath` when content is published/unpublished/deleted (the hourly
+  `revalidate` in the frontend layout remains as a fallback).
+
+### Payload 4 defaults to keep in mind
+
+- Local API calls now **enforce access control by default** (`overrideAccess`
+  defaults to `false`). Pass `overrideAccess: true` only for trusted server work.
+- Queries without `depth` populate **one** level (was two). Set `depth` explicitly.
+- Collections/globals get **versions** and **authorship** (`createdBy`/`updatedBy`)
+  by default. Ours set `versions: false` / `authorship: false` explicitly where
+  they didn't have them in v3; remove those to opt in.
+- Version reads inherit `read` access unless `readVersions` is set; the project
+  collections set `readVersions: authenticated` so drafts/history stay private.
+- Admin custom CSS uses plain CSS and the semantic `--color-*` tokens (the SCSS
+  toolchain and `--theme-*` variables are gone).
 
 ### Read layer (frontend)
 
-- **`src/app/fetchers/index.ts`** is the only place that talks to Payload. Use
+- **`src/app/fetchers/index.ts`** is the only place that talks to Payload (also
+  used by `src/app/sitemap.ts` / `robots.ts`). Use
   `getAllWorkProjects` / `getWorkProjectBySlug` / `getAllPersonalProjects` /
   `getPersonalProjectBySlug` / `getSiteSettings`, plus `mediaURL` / `mediaAlt`
   helpers to resolve upload relationships. List queries use `depth: 1`; detail
-  queries use `depth: 2` so Media inside the rich-text body is populated.
+  queries use `depth: 2` so Media inside the rich-text body is populated. List
+  queries `select` out the heavy `body` field.
 - **`src/app/components/RichText/`** renders a Lexical body with custom JSX
   converters for the Image/Gallery/Video blocks (visually matching the prose).
 - Root metadata (`(frontend)/layout.tsx`) is derived from the `SiteSettings` global.
@@ -102,8 +121,8 @@ Copy `.env.example` → `.env`:
   and allows any remote host). `next/image` with `fill` must include `sizes`.
 - For non-CMS images (e.g. the About page) prefer **static imports** from
   `src/assets/img/...`.
-- `sharp` needs its native build: it's allow-listed via `pnpm.onlyBuiltDependencies`
-  in `package.json` (also `esbuild`). After a fresh install run `pnpm rebuild sharp`
+- `sharp` needs its native build: it's allow-listed via `allowBuilds` in
+  `pnpm-workspace.yaml` (also `esbuild`). After a fresh install run `pnpm rebuild sharp`
   if optimization fails.
 - Note: `public/work/` and `public/personal/` still hold the original source
   images that predate the CMS. They're no longer referenced by the app (media now

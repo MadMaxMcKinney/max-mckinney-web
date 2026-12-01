@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { RichText as PayloadRichText } from "@payloadcms/richtext-lexical/react";
+import type { DefaultNodeTypes, SerializedBlockNode } from "@payloadcms/richtext-lexical";
 import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
-import type { Media } from "@payload-types";
+import type { GalleryBlock, ImageBlock, Media, VideoBlock } from "@payload-types";
 
 type MediaValue = string | Media | null | undefined;
 
@@ -37,7 +38,7 @@ function ImageBlockView({ image, subtitle }: { image?: MediaValue; subtitle?: st
     );
 }
 
-function GalleryBlockView({ images, subtitle }: { images?: { image?: MediaValue }[]; subtitle?: string | null }) {
+function GalleryBlockView({ images, subtitle }: { images?: { image?: MediaValue }[] | null; subtitle?: string | null }) {
     const resolved = (images ?? []).map((row) => resolveMedia(row?.image)).filter((m): m is NonNullable<ReturnType<typeof resolveMedia>> => Boolean(m));
     if (resolved.length === 0) return null;
     return (
@@ -107,12 +108,16 @@ function VideoBlockView({
     );
 }
 
-const jsxConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
+// Payload 4 generates strict per-block types, so the converters are typed from
+// the generated block interfaces instead of hand-written prop shapes.
+type NodeTypes = DefaultNodeTypes | SerializedBlockNode<ImageBlock | GalleryBlock | VideoBlock>;
+
+const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) => ({
     ...defaultConverters,
     blocks: {
-        imageBlock: ({ node }: { node: { fields: Parameters<typeof ImageBlockView>[0] } }) => <ImageBlockView {...node.fields} />,
-        galleryBlock: ({ node }: { node: { fields: Parameters<typeof GalleryBlockView>[0] } }) => <GalleryBlockView {...node.fields} />,
-        videoBlock: ({ node }: { node: { fields: Parameters<typeof VideoBlockView>[0] } }) => <VideoBlockView {...node.fields} />,
+        imageBlock: ({ node }: { node: SerializedBlockNode<ImageBlock> }) => <ImageBlockView {...node.fields} />,
+        galleryBlock: ({ node }: { node: SerializedBlockNode<GalleryBlock> }) => <GalleryBlockView {...node.fields} />,
+        videoBlock: ({ node }: { node: SerializedBlockNode<VideoBlock> }) => <VideoBlockView {...node.fields} />,
     },
 });
 

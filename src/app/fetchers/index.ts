@@ -22,6 +22,12 @@ async function draftEnabled(): Promise<boolean> {
 }
 
 /**
+ * List queries skip the rich-text body: cards and generateStaticParams never
+ * render it, and it is by far the heaviest field (with its embedded media).
+ */
+const LIST_SELECT = { body: false } as const;
+
+/**
  * Lists only enforce access control (`overrideAccess: false`) so the public site
  * and generateStaticParams see published projects only — never drafts.
  */
@@ -29,7 +35,7 @@ async function draftEnabled(): Promise<boolean> {
 /** All work projects, newest first. depth 1 populates thumb/header Media. */
 export async function getAllWorkProjects(): Promise<WorkProject[]> {
     const payload = await client();
-    const { docs } = await payload.find({ collection: "work-projects", limit: 200, sort: "-sortDate", depth: 1, overrideAccess: false });
+    const { docs } = await payload.find({ collection: "work-projects", limit: 200, sort: "-sortDate", depth: 1, select: LIST_SELECT, overrideAccess: false });
     return docs;
 }
 
@@ -44,7 +50,7 @@ export async function getWorkProjectBySlug(slug: string): Promise<WorkProject | 
 /** All personal projects, newest first. */
 export async function getAllPersonalProjects(): Promise<PersonalProject[]> {
     const payload = await client();
-    const { docs } = await payload.find({ collection: "personal-projects", limit: 200, sort: "-sortDate", depth: 1, overrideAccess: false });
+    const { docs } = await payload.find({ collection: "personal-projects", limit: 200, sort: "-sortDate", depth: 1, select: LIST_SELECT, overrideAccess: false });
     return docs;
 }
 
@@ -58,7 +64,7 @@ export async function getPersonalProjectBySlug(slug: string): Promise<PersonalPr
 
 export async function getSiteSettings() {
     const payload = await client();
-    return payload.findGlobal({ slug: "site-settings" });
+    return payload.findGlobal({ slug: "site-settings", overrideAccess: true });
 }
 
 /** Resolve a Media relationship (populated object or raw id) to its URL. */

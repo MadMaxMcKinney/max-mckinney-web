@@ -5,7 +5,8 @@ import { hexColorField } from "../fields/hexColor";
 import { bodyField } from "../fields/body";
 import { ogImageField } from "../fields/ogImage";
 import { projectPreview } from "../lib/livePreview";
-import { publishedOrAuthenticated } from "../lib/access";
+import { authenticated, publishedOrAuthenticated } from "../lib/access";
+import { revalidateProject } from "../hooks/revalidate";
 
 export const WorkProjects: CollectionConfig = {
     slug: "work-projects",
@@ -19,7 +20,11 @@ export const WorkProjects: CollectionConfig = {
     },
     access: {
         read: publishedOrAuthenticated,
+        // Payload 4 makes version history inherit `read` unless this is set;
+        // keep past versions and drafts admin-only, as in Payload 3.
+        readVersions: authenticated,
     },
+    hooks: revalidateProject("/work", "/"),
     versions: {
         drafts: {
             autosave: { interval: 375 },
@@ -76,4 +81,5 @@ export const WorkProjects: CollectionConfig = {
             ],
         },
     ],
+    authorship: false,
 };
