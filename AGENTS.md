@@ -12,7 +12,8 @@ content over a custom Tailwind design system.
 ## Commands
 
 Package manager is **pnpm**. The project is **ESM** (`"type": "module"`) and needs
-**Node `^24.22.3 || >=26.13.1`** (Payload 4's floor; see `engines` in `package.json`).
+**Node `^24.22.3 || >=26.13.1`** (Payload 4's floor). Vercel builds on the latest
+Node LTS, so no version is pinned in the repo.
 
 ```bash
 pnpm dev                 # Dev server on localhost:3000 (frontend + /admin)
