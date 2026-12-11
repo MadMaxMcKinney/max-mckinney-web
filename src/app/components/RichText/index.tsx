@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { RichText as PayloadRichText } from "@payloadcms/richtext-lexical/react";
 import type { DefaultNodeTypes, SerializedBlockNode } from "@payloadcms/richtext-lexical";
 import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
 import type { GalleryBlock, ImageBlock, Media, VideoBlock } from "@payload-types";
+import ContentImage from "@/app/components/ContentImage";
 
 type MediaValue = string | Media | null | undefined;
 
@@ -22,16 +22,17 @@ function ImageBlockView({ image, subtitle }: { image?: MediaValue; subtitle?: st
     return (
         <>
             <div className="flex flex-col items-center gap-2 my-8">
-                <div className="relative w-full rounded-lg overflow-clip shadow-md">
-                    <Image
-                        src={m.url}
-                        alt={m.alt}
-                        width={m.width ?? 1400}
-                        height={m.height ?? 1400}
-                        className="w-full not-prose h-auto"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1400px"
-                    />
-                </div>
+                <ContentImage
+                    src={m.url}
+                    alt={m.alt}
+                    caption={subtitle}
+                    width={m.width ?? 1400}
+                    height={m.height ?? 1400}
+                    fieldClassName="w-full"
+                    frameClassName="shadow-md"
+                    className="w-full not-prose h-auto"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1400px"
+                />
                 <Caption>{subtitle}</Caption>
             </div>
         </>
@@ -49,16 +50,18 @@ function GalleryBlockView({ images, subtitle }: { images?: { image?: MediaValue 
             <div className="flex flex-col items-center gap-2 my-8">
                 <div className="-mx-6 flex items-start gap-4 snap-x snap-mandatory scroll-pl-6 overflow-x-auto px-6 scrollbar-width:none [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:snap-none sm:overflow-visible sm:px-0">
                     {resolved.map((m, i) => (
-                        <div key={i} className="relative w-[78%] min-w-0 shrink-0 snap-start overflow-clip rounded-lg shadow-md sm:w-auto">
-                            <Image
-                                src={m.url}
-                                alt={m.alt}
-                                width={m.width ?? 700}
-                                height={m.height ?? 700}
-                                className="w-full not-prose h-auto"
-                                sizes="(max-width: 640px) 78vw, (max-width: 1100px) 48vw, 540px"
-                            />
-                        </div>
+                        <ContentImage
+                            key={i}
+                            src={m.url}
+                            alt={m.alt}
+                            caption={subtitle}
+                            width={m.width ?? 700}
+                            height={m.height ?? 700}
+                            fieldClassName="w-[78%] min-w-0 shrink-0 snap-start sm:w-auto"
+                            frameClassName="shadow-md"
+                            className="w-full not-prose h-auto"
+                            sizes="(max-width: 640px) 78vw, (max-width: 1100px) 48vw, 540px"
+                        />
                     ))}
                 </div>
                 <Caption>{subtitle}</Caption>

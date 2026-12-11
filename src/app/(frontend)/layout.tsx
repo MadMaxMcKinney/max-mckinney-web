@@ -3,6 +3,7 @@ import "../globals.css";
 import Nav from "@/app/components/Nav";
 import Footer from "@/app/components/Footer";
 import { TooltipProvider } from "@/app/components/Tooltip";
+import { LightboxProvider } from "@/app/components/Lightbox";
 import { getSiteSettings, mediaURL } from "@/app/fetchers";
 import RefreshRouteOnSave from "@/app/components/RefreshRouteOnSave";
 import { Analytics } from "@vercel/analytics/react";
@@ -42,9 +43,11 @@ export default function RootLayout({
             <body>
                 <RefreshRouteOnSave />
                 <TooltipProvider>
-                    <Nav />
-                    {children}
-                    <Footer />
+                    <LightboxProvider>
+                        <Nav />
+                        {children}
+                        <Footer />
+                    </LightboxProvider>
                 </TooltipProvider>
                 <Analytics />
             </body>
