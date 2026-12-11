@@ -94,6 +94,8 @@ deploy is the full check when no database is available locally).
   `PageIntroProvider` in the frontend layout; the home intro follows its Playback setting.
 - The tooltip system is global: `TooltipProvider` is mounted in
   `(frontend)/layout.tsx`; wrap elements in `<Tooltip content={…}>`.
+- Anything drawn in the mark's shapes or colors reads them from `useShapeStages()`
+  (`components/Shape`), so it follows the colors set in the CMS.
 - Tailwind v4 still loads the v3-style `tailwind.config.ts` (theme, keyframes,
   fonts, typography) via `@config` in `globals.css`. Layout utilities
   (`page-grid`, `contained-content`) are `@utility` rules there.

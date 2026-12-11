@@ -35,8 +35,11 @@ export type TooltipPadding =
  * the system to hide. A single global tooltip element does the rest.
  */
 export interface TooltipController {
-    /** Show (or swap to) `content`, seeding the tooltip at viewport coords. */
-    show: (content: TooltipContent, clientX: number, clientY: number, edges?: TooltipEdges, padding?: TooltipPadding) => void;
+    /**
+     * Show (or swap to) `content`, seeding the tooltip at viewport coords. With an
+     * `anchor` it stays beside that element instead of following the cursor.
+     */
+    show: (content: TooltipContent, clientX: number, clientY: number, edges?: TooltipEdges, padding?: TooltipPadding, anchor?: Element) => void;
     /** Playfully hide the active tooltip. */
     hide: () => void;
 }
