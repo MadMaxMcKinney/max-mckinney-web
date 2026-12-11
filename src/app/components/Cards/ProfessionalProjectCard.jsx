@@ -4,7 +4,7 @@ import Link from "next/link";
 import { MBody, MHeading02 } from "@components/Typography";
 import Label from "@components/Label";
 import { Tooltip } from "@components/Tooltip";
-import { PiArrowRight } from "react-icons/pi";
+import { ShapeArrow } from "@/app/components/Shape";
 
 const ProfessionalProjectCard = ({ info, slug }) => {
     const thumbSrc = typeof info.thumb === "string" ? info.thumb : info.thumb?.url;
@@ -37,9 +37,9 @@ const ProfessionalProjectCard = ({ info, slug }) => {
                 <Label items={[info.projectRole, info.projectClient]} />
                 <MHeading02 className="text-white transition-colors group-hover:text-(--accent)">{info.title}</MHeading02>
                 <MBody className="max-w-2xl text-zinc-400">{info.projectShortBrief}</MBody>
-                <span className="mt-1 inline-flex items-center gap-1.5 text-base font-medium text-white">
+                <span className="mt-1 inline-flex items-center gap-2.5 text-base font-medium text-white">
                     View case study
-                    <PiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ShapeArrow />
                 </span>
             </div>
         </Link>

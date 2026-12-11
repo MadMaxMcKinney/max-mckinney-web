@@ -1,26 +1,13 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "@assets/img/max_word_mark.png";
-import PageNavButton from "@components/Buttons/PageNavButton";
-import { usePathname } from "next/navigation";
 import { FadeIn } from "@/app/components/Anim";
-import { normalizePath } from "@/lib/normalizePath";
-
-const isActive = (pathname: string, section: string) => {
-    const path = normalizePath(pathname);
-    return path === section || path.startsWith(`${section}/`);
-};
+import NavLinks from "./NavLinks";
 
 const Header = () => {
-    const pathname = usePathname();
-    const path = normalizePath(pathname);
-
     return (
-        <FadeIn id="SiteNav" dir="up" as="header" duration={1} className="h-16 grid place-items-center w-full px-6 z-10 top-0 absolute border-b border-white/10">
-            <div className="flex justify-between mx-auto w-full max-w-(--content-max-width)">
+        <FadeIn id="SiteNav" dir="up" as="header" duration={1} className="h-16 w-full px-6 z-10 top-0 absolute border-b border-white/10">
+            <div className="relative flex justify-between mx-auto w-full h-full max-w-(--content-max-width)">
                 {/* Site Logo Container */}
                 <div className="flex flex-row items-center justify-start">
                     <Link className="transition-opacity hover:opacity-80" href="/">
@@ -28,24 +15,7 @@ const Header = () => {
                     </Link>
                 </div>
 
-                <ul className="grid grid-flow-col gap-2 justify-end items-center list-none md:gap-4">
-                    {/* Page Tabs */}
-                    <li id="professionalProjects">
-                        <Link href={"/"}>
-                            <PageNavButton isActivePage={path === "/" || isActive(pathname, "/work")}>work</PageNavButton>
-                        </Link>
-                    </li>
-                    <li id="personalProjects">
-                        <Link href="/personal">
-                            <PageNavButton isActivePage={isActive(pathname, "/personal")}>personal</PageNavButton>
-                        </Link>
-                    </li>
-                    <li id="about">
-                        <Link href="/about">
-                            <PageNavButton isActivePage={isActive(pathname, "/about")}>about</PageNavButton>
-                        </Link>
-                    </li>
-                </ul>
+                <NavLinks />
             </div>
         </FadeIn>
     );
