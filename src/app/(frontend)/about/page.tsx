@@ -4,6 +4,7 @@ import { bio, categories, aspectClass, type Photo } from "./aboutData";
 import { MHeading01 } from "@/app/components/Typography";
 import Label from "@/app/components/Label";
 import { FadeIn } from "@/app/components/Anim";
+import ContentImage from "@/app/components/ContentImage";
 import { Tooltip } from "@/app/components/Tooltip";
 import maxNeonPortrait from "@assets/img/about/max-neon-portrait.jpg";
 
@@ -18,16 +19,16 @@ function PhotoTile({ photo, priority = false }: { photo: Photo; priority?: boole
         // up the tiles share the row width equally. Height follows the photo's
         // own aspect ratio, so heights vary across the row.
         <figure className="group min-w-0 w-[78%] shrink-0 snap-start sm:w-auto sm:flex-1">
-            <div className={`relative w-full overflow-hidden rounded-lg bg-[#0c0c12] ${aspectClass[photo.aspect]}`}>
-                <Image
-                    src={photo.src}
-                    alt={photo.caption}
-                    fill
-                    priority={priority}
-                    sizes="(max-width: 640px) 78vw, 15vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-            </div>
+            <ContentImage
+                src={photo.src}
+                alt={photo.caption}
+                caption={photo.caption}
+                fill
+                priority={priority}
+                sizes="(max-width: 640px) 78vw, 15vw"
+                frameClassName={`bg-[#0c0c12] ${aspectClass[photo.aspect]}`}
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
             <figcaption className="mt-3 font-serif text-sm italic text-zinc-400">{photo.caption}</figcaption>
         </figure>
     );
