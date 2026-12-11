@@ -38,24 +38,23 @@ function resolvePadding(padding: TooltipPadding | undefined) {
 }
 
 /**
- * The single floating element that every trigger shares. It renders nothing
- * interactive (`pointer-events-none`) and is positioned/animated entirely by
- * the provider via GSAP transforms, so this component stays purely visual.
- *
- * `top/left: 0` + transform-driven movement keeps the origin predictable for
- * the follow + tilt animation. Starts hidden (autoAlpha 0 set by GSAP) to avoid
- * a flash on mount.
+ * The single floating element that every trigger shares, sized and animated by
+ * the tooltip engine. The box is drawn apart from its content: the shell and
+ * outline resize and turn freely while the content keeps its final layout and is
+ * only clipped, so text never reflows or scales.
  */
 const TooltipSurface = forwardRef<HTMLDivElement, TooltipSurfaceProps>(function TooltipSurface({ content, edges, padding }, ref) {
     return (
-        <div
-            ref={ref}
-            role="tooltip"
-            aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 z-9999 flex max-w-xs items-center gap-2 border border-white/10 bg-[#0c0c12]/95 text-sm font-medium text-zinc-100 shadow-xl shadow-black/40 backdrop-blur-xs"
-            style={{ borderRadius: toRadius(edges), ...resolvePadding(padding), willChange: "transform", visibility: "hidden", opacity: 0 }}
-        >
-            {content}
+        <div ref={ref} role="tooltip" aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-9999" style={{ willChange: "transform", visibility: "hidden" }}>
+            <div data-tooltip="shell" className="absolute left-0 top-0 border border-white/10 bg-[#0c0c12]/95 shadow-xl shadow-black/40 backdrop-blur-xs" />
+            <div data-tooltip="outline" className="absolute left-0 top-0 border-[1.5px] opacity-0" />
+            <div
+                data-tooltip="content"
+                className="absolute left-0 top-0 flex w-max max-w-xs items-center gap-2 border border-transparent text-sm font-medium text-zinc-100"
+                style={{ borderRadius: toRadius(edges), ...resolvePadding(padding) }}
+            >
+                {content}
+            </div>
         </div>
     );
 });

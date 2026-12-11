@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { useTooltipController } from "./TooltipContext";
 import type { TooltipContent, TooltipEdges, TooltipPadding } from "./types";
 
@@ -24,20 +24,52 @@ interface TooltipProps {
  *       <button>Hover me</button>
  *   </Tooltip>
  *
- * Uses `onPointerEnter`/`onPointerLeave` (which don't bubble from children), so
- * nested content won't spuriously re-trigger. Rendering our own wrapper element
+ * It also opens on keyboard focus of the link or button around or inside it, and
+ * on tap unless the trigger is part of a link. Rendering our own wrapper element
  * sidesteps the ref/cloneElement fragility of injecting handlers into `children`.
  */
 export default function Tooltip({ content, children, edges, padding, as: Component = "span", className }: TooltipProps) {
     const { show, hide } = useTooltipController();
+    const ref = useRef<HTMLElement>(null);
+    const latest = useRef({ content, edges, padding });
+    useEffect(() => {
+        latest.current = { content, edges, padding };
+    });
 
-    const onPointerEnter = useCallback(
-        (event: React.PointerEvent) => show(content, event.clientX, event.clientY, edges, padding),
-        [show, content, edges, padding]
-    );
+    const showAnchored = useCallback(() => {
+        const el = ref.current;
+        if (!el) return;
+        const box = el.getBoundingClientRect();
+        const next = latest.current;
+        show(next.content, box.left, box.bottom, next.edges, next.padding, el);
+    }, [show]);
+
+    useEffect(() => {
+        const host = ref.current?.closest("a, button") ?? ref.current;
+        if (!host) return;
+        const onFocus = (event: Event) => {
+            if ((event.target as Element).matches(":focus-visible")) showAnchored();
+        };
+        host.addEventListener("focusin", onFocus);
+        host.addEventListener("focusout", hide);
+        return () => {
+            host.removeEventListener("focusin", onFocus);
+            host.removeEventListener("focusout", hide);
+        };
+    }, [showAnchored, hide]);
+
+    const onPointerEnter = (event: React.PointerEvent) => {
+        if (event.pointerType !== "touch") show(content, event.clientX, event.clientY, edges, padding);
+    };
+    const onPointerLeave = (event: React.PointerEvent) => {
+        if (event.pointerType !== "touch") hide();
+    };
+    const onPointerUp = (event: React.PointerEvent) => {
+        if (event.pointerType === "touch" && !ref.current?.closest("a")) showAnchored();
+    };
 
     return (
-        <Component className={className} onPointerEnter={onPointerEnter} onPointerLeave={hide}>
+        <Component ref={ref} className={className} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave} onPointerUp={onPointerUp}>
             {children}
         </Component>
     );

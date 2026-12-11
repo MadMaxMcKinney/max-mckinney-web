@@ -5,7 +5,6 @@ import { MBody, MHeading02 } from "@components/Typography";
 import Label from "@components/Label";
 import { Tooltip } from "@components/Tooltip";
 import { PiArrowRight } from "react-icons/pi";
-import { MaxShape } from "@/app/components/MaxShape";
 
 const ProfessionalProjectCard = ({ info, slug }) => {
     const thumbSrc = typeof info.thumb === "string" ? info.thumb : info.thumb?.url;
@@ -17,7 +16,6 @@ const ProfessionalProjectCard = ({ info, slug }) => {
                 as="div"
                 content={
                     <>
-                        <MaxShape width={16} height={16} borderWidth={2} borderColor={info.accentColor} speed={1.5} loop={false} invert />
                         <span className="font-semibold">{info.projectRole}</span>
                         {info.projectClient ? <span className="text-zinc-400">{info.projectClient}</span> : null}
                     </>
