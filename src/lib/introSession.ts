@@ -1,18 +1,9 @@
-const PREFIX = "intro-seen:";
+// In memory rather than sessionStorage so that a refresh replays the intros.
+const seen = new Map<string, string>();
 
-// Storage throws when the visitor blocks site data; intros then just play.
+/** Whether the intro has already played since the site loaded, in this `version` of it. */
+export const hasSeenIntro = (name: string, version = "1") => seen.get(name) === version;
 
-/** Whether this browser session has already played the intro, in this `version` of it. */
-export function hasSeenIntro(name: string, version = "1") {
-    try {
-        return sessionStorage.getItem(PREFIX + name) === version;
-    } catch {
-        return false;
-    }
-}
-
-export function markIntroSeen(name: string, version = "1") {
-    try {
-        sessionStorage.setItem(PREFIX + name, version);
-    } catch {}
-}
+export const markIntroSeen = (name: string, version = "1") => {
+    seen.set(name, version);
+};

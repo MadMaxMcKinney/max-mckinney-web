@@ -27,7 +27,7 @@ export default function HomeHero({ settings, children, below }: HomeHeroProps) {
     const stages = useMemo(() => STAGES.map((stage, i) => ({ ...stage, color: shapeColors[i] })), [shapeColors]);
 
     // The intro reads its settings once, so a live-preview edit has to restart it,
-    // even when this session has already seen it with the previous settings.
+    // even when it has already played with the previous settings.
     const version = JSON.stringify(settings);
 
     if (playback === "never") {

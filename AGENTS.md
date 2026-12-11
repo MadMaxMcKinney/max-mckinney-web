@@ -90,7 +90,7 @@ deploy is the full check when no database is available locally).
   Animations are client components using `useGSAP`.
 - The home intro is `components/Hero/HomeHero.tsx`. Everything it draws must be a
   function of timeline time (no wall clock or unseeded randomness).
-- Entrance animations play once per page per browser session. `FadeIn` gets this from
+- Entrance animations play once per page until a full page load. `FadeIn` gets this from
   `PageIntroProvider` in the frontend layout; the home intro follows its Playback setting.
 - The tooltip system is global: `TooltipProvider` is mounted in
   `(frontend)/layout.tsx`; wrap elements in `<Tooltip content={…}>`.
