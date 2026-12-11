@@ -754,7 +754,7 @@ export interface HomeHero {
   /**
    * Visitors who prefer reduced motion never see it.
    */
-  playback: 'always' | 'session' | 'never';
+  playback: 'session' | 'always' | 'never';
   /**
    * Empty page before anything moves, 0 to 3.
    */

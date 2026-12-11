@@ -64,8 +64,8 @@ export const HomeHero: GlobalConfig = {
                             required: true,
                             defaultValue: DEFAULT_HERO_SETTINGS.playback,
                             options: [
-                                { label: "Every time the home page opens", value: "always" },
                                 { label: "Once per browser session", value: "session" },
+                                { label: "Every time the home page opens", value: "always" },
                                 { label: "Never (show the finished hero)", value: "never" },
                             ],
                             admin: { description: "Visitors who prefer reduced motion never see it." },

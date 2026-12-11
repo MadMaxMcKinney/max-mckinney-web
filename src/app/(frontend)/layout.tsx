@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import Nav from "@/app/components/Nav";
 import Footer from "@/app/components/Footer";
+import { PageIntroProvider } from "@/app/components/Anim";
 import { TooltipProvider } from "@/app/components/Tooltip";
 import { getSiteSettings, mediaURL } from "@/app/fetchers";
 import RefreshRouteOnSave from "@/app/components/RefreshRouteOnSave";
@@ -42,9 +43,11 @@ export default function RootLayout({
             <body>
                 <RefreshRouteOnSave />
                 <TooltipProvider>
-                    <Nav />
-                    {children}
-                    <Footer />
+                    <PageIntroProvider>
+                        <Nav />
+                        {children}
+                        <Footer />
+                    </PageIntroProvider>
                 </TooltipProvider>
                 <Analytics />
             </body>

@@ -7,14 +7,7 @@ import logo from "@assets/img/max_word_mark.png";
 import PageNavButton from "@components/Buttons/PageNavButton";
 import { usePathname } from "next/navigation";
 import { FadeIn } from "@/app/components/Anim";
-
-// When Vercel regenerates the ISR-cached home page it renders it under the
-// route's on-disk name, so usePathname() reports "/index" instead of "/" and the
-// cached HTML ships with no tab highlighted until the client navigates.
-const normalizePath = (pathname: string) => {
-    const path = pathname.replace(/\/index$/, "").replace(/(.)\/$/, "$1");
-    return path === "" ? "/" : path;
-};
+import { normalizePath } from "@/lib/normalizePath";
 
 const isActive = (pathname: string, section: string) => {
     const path = normalizePath(pathname);

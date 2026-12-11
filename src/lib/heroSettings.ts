@@ -28,7 +28,7 @@ export const HERO_LIMITS = {
 export const DEFAULT_HERO_SETTINGS: HeroSettings = {
     shapeColors: STAGES.map((stage) => stage.color),
     colorWave: true,
-    playback: "always",
+    playback: "session",
     delay: 0.6,
     speed: 1,
     density: "standard",
