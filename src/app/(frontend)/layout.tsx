@@ -4,6 +4,7 @@ import Nav from "@/app/components/Nav";
 import Footer from "@/app/components/Footer";
 import { PageIntroProvider } from "@/app/components/Anim";
 import { TooltipProvider } from "@/app/components/Tooltip";
+import { LightboxProvider } from "@/app/components/Lightbox";
 import { getSiteSettings, mediaURL } from "@/app/fetchers";
 import RefreshRouteOnSave from "@/app/components/RefreshRouteOnSave";
 import { Analytics } from "@vercel/analytics/react";
@@ -44,9 +45,11 @@ export default function RootLayout({
                 <RefreshRouteOnSave />
                 <TooltipProvider>
                     <PageIntroProvider>
-                        <Nav />
-                        {children}
-                        <Footer />
+                        <LightboxProvider>
+                            <Nav />
+                            {children}
+                            <Footer />
+                        </LightboxProvider>
                     </PageIntroProvider>
                 </TooltipProvider>
                 <Analytics />
