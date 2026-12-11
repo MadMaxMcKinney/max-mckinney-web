@@ -43,6 +43,8 @@ deploy is the full check when no database is available locally).
 - `src/collections/`: `WorkProjects`, `PersonalProjects` (drafts + live preview,
   authored in tabs), `Media` (Blob uploads), `Users` (admin auth).
 - `src/globals/SiteSettings.ts`: site title, description, URL, OG image, socials.
+- `src/globals/HomeHero.ts`: colors and motion of the home page intro. Defaults and
+  limits live in `src/lib/heroSettings.ts`, shared with the component.
 - `src/fields/`: reusable fields (`slugField`, `hexColorField` + its color picker,
   `bodyField`, `ogImageField`).
 - `src/blocks/MediaBlocks.ts`: Image / Gallery / Video blocks for rich-text bodies,
@@ -86,6 +88,8 @@ deploy is the full check when no database is available locally).
 
 - Components live in `src/app/components/<Name>/` with an `index` barrel.
   Animations are client components using `useGSAP`.
+- The home intro is `components/Hero/HomeHero.tsx`. Everything it draws must be a
+  function of timeline time (no wall clock or unseeded randomness).
 - The tooltip system is global: `TooltipProvider` is mounted in
   `(frontend)/layout.tsx`; wrap elements in `<Tooltip content={…}>`.
 - Tailwind v4 still loads the v3-style `tailwind.config.ts` (theme, keyframes,

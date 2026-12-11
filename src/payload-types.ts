@@ -210,9 +210,11 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'home-hero': HomeHero;
     'site-settings': SiteSetting;
   };
   globalsSelect: {
+    'home-hero': HomeHeroSelect<false> | HomeHeroSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
   locale: null;
@@ -709,6 +711,71 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * The intro animation on the home page. Save to replay it in the live preview.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-hero".
+ */
+export interface HomeHero {
+  id: string;
+  /**
+   * The six shapes above the headline, left to right. Clear one to go back to its original color.
+   */
+  shapeColors?: {
+    /**
+     * Hex color, e.g. #RRGGBB
+     */
+    circle?: string | null;
+    /**
+     * Hex color, e.g. #RRGGBB
+     */
+    second?: string | null;
+    /**
+     * Hex color, e.g. #RRGGBB
+     */
+    third?: string | null;
+    /**
+     * Hex color, e.g. #RRGGBB
+     */
+    fourth?: string | null;
+    /**
+     * Hex color, e.g. #RRGGBB
+     */
+    fifth?: string | null;
+    /**
+     * Hex color, e.g. #RRGGBB
+     */
+    square?: string | null;
+  };
+  /**
+   * Off keeps the original rainbow there, so only the six shapes change.
+   */
+  colorWave?: boolean | null;
+  /**
+   * Visitors who prefer reduced motion never see it.
+   */
+  playback: 'always' | 'session' | 'never';
+  /**
+   * Empty page before anything moves, 0 to 3.
+   */
+  delay: number;
+  /**
+   * 1 is normal, 2 is twice as fast, 0.5 is half.
+   */
+  speed: number;
+  /**
+   * Size of the tiny shapes that form the words.
+   */
+  density: 'fine' | 'standard' | 'coarse';
+  /**
+   * How far the shapes overshoot as they slide out of the circle.
+   */
+  bounce: 'none' | 'subtle' | 'standard' | 'big';
+  holdNav?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -739,6 +806,32 @@ export interface SiteSetting {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-hero_select".
+ */
+export interface HomeHeroSelect<T extends boolean = true> {
+  shapeColors?:
+    | T
+    | {
+        circle?: T;
+        second?: T;
+        third?: T;
+        fourth?: T;
+        fifth?: T;
+        square?: T;
+      };
+  colorWave?: T;
+  playback?: T;
+  delay?: T;
+  speed?: T;
+  density?: T;
+  bounce?: T;
+  holdNav?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

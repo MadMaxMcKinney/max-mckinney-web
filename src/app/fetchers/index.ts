@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import { draftMode } from "next/headers";
 import config from "@payload-config";
 import type { WorkProject, PersonalProject, Media } from "@payload-types";
+import { resolveHeroSettings, type HeroSettings } from "@/lib/heroSettings";
 
 export type { WorkProject, PersonalProject, Media };
 
@@ -65,6 +66,11 @@ export async function getPersonalProjectBySlug(slug: string): Promise<PersonalPr
 export async function getSiteSettings() {
     const payload = await client();
     return payload.findGlobal({ slug: "site-settings", overrideAccess: true });
+}
+
+export async function getHeroSettings(): Promise<HeroSettings> {
+    const payload = await client();
+    return resolveHeroSettings(await payload.findGlobal({ slug: "home-hero", depth: 0, overrideAccess: false }));
 }
 
 /** Resolve a Media relationship (populated object or raw id) to its URL. */
