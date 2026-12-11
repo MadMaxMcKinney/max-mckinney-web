@@ -67,7 +67,8 @@ export const revalidateSiteSettings: GlobalAfterChangeHook = ({ doc, req, contex
     return doc;
 };
 
+/** The hero's shape colors also feed the root layout, so purge every page. */
 export const revalidateHome: GlobalAfterChangeHook = ({ doc, req, context }) => {
-    if (!context.disableRevalidate) safeRevalidate(req, [["/"]]);
+    if (!context.disableRevalidate) safeRevalidate(req, [["/", "layout"]]);
     return doc;
 };

@@ -5,7 +5,8 @@ import Footer from "@/app/components/Footer";
 import { PageIntroProvider } from "@/app/components/Anim";
 import { TooltipProvider } from "@/app/components/Tooltip";
 import { LightboxProvider } from "@/app/components/Lightbox";
-import { getSiteSettings, mediaURL } from "@/app/fetchers";
+import { ShapeStagesProvider } from "@/app/components/Shape";
+import { getHeroSettings, getSiteSettings, mediaURL } from "@/app/fetchers";
 import RefreshRouteOnSave from "@/app/components/RefreshRouteOnSave";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -34,24 +35,28 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const { shapeColors } = await getHeroSettings();
+
     return (
         <html lang="en">
             <body>
                 <RefreshRouteOnSave />
-                <TooltipProvider>
-                    <PageIntroProvider>
-                        <LightboxProvider>
-                            <Nav />
-                            {children}
-                            <Footer />
-                        </LightboxProvider>
-                    </PageIntroProvider>
-                </TooltipProvider>
+                <ShapeStagesProvider colors={shapeColors}>
+                    <TooltipProvider>
+                        <PageIntroProvider>
+                            <LightboxProvider>
+                                <Nav />
+                                {children}
+                                <Footer />
+                            </LightboxProvider>
+                        </PageIntroProvider>
+                    </TooltipProvider>
+                </ShapeStagesProvider>
                 <Analytics />
             </body>
         </html>
