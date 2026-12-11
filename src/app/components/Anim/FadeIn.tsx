@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { usePageIntro } from "./PageIntro";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
 
@@ -28,9 +29,15 @@ export default function FadeIn({
     as = "div"
 }: FadeInProps) {
     const ref = useRef<any>(null);
+    const shouldPlay = usePageIntro();
 
     useGSAP(() => {
         if (ref.current) {
+            if (!shouldPlay()) {
+                gsap.set(ref.current, { autoAlpha: 1 });
+                return;
+            }
+
             const fromVars: gsap.TweenVars = {
                 autoAlpha: 0,
             };

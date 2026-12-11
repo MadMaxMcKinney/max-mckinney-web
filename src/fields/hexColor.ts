@@ -1,11 +1,12 @@
 import type { TextField } from "payload";
 
 /** A text field constrained to a `#RRGGBB` hex color. */
-export const hexColorField = (name: string, options: { label?: string; required?: boolean } = {}): TextField => ({
+export const hexColorField = (name: string, options: { label?: string; required?: boolean; defaultValue?: string } = {}): TextField => ({
     name,
     type: "text",
     label: options.label,
     required: options.required ?? false,
+    defaultValue: options.defaultValue,
     admin: {
         description: "Hex color, e.g. #RRGGBB",
         components: {

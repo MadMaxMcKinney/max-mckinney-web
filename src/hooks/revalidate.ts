@@ -66,3 +66,8 @@ export const revalidateSiteSettings: GlobalAfterChangeHook = ({ doc, req, contex
     if (!context.disableRevalidate) safeRevalidate(req, [["/", "layout"]]);
     return doc;
 };
+
+export const revalidateHome: GlobalAfterChangeHook = ({ doc, req, context }) => {
+    if (!context.disableRevalidate) safeRevalidate(req, [["/"]]);
+    return doc;
+};

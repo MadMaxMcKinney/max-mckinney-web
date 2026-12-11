@@ -11,6 +11,7 @@ import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
 import { WorkProjects } from "./collections/WorkProjects";
 import { PersonalProjects } from "./collections/PersonalProjects";
+import { HomeHero } from "./globals/HomeHero";
 import { SiteSettings } from "./globals/SiteSettings";
 
 const filename = fileURLToPath(import.meta.url);
@@ -34,7 +35,7 @@ export default buildConfig({
         },
     },
     collections: [WorkProjects, PersonalProjects, Media, Users],
-    globals: [SiteSettings],
+    globals: [HomeHero, SiteSettings],
     editor: lexicalEditor(),
     // The site reads content through the Local API only, so the GraphQL API is
     // off (its /api/graphql routes were removed too).
